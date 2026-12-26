@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 16px; background: radial-gradient(circle at 50% 20%, #142150, #04060f 70%);
+    color: #e2e8f8; font: 15px/1.4 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
+  video { width: min(100%, calc((100svh - 140px) * 9 / 16)); aspect-ratio: 9 / 16; border-radius: 16px;
+    box-shadow: 0 0 60px rgba(255, 196, 96, .18); background: #04060f; cursor: pointer; }
+  nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button, nav a { font: inherit; color: #ffce78; background: #0e1630; border: 1px solid #38467a;
+    border-radius: 999px; padding: 9px 18px; text-decoration: none; cursor: pointer; }
+  p { color: #8e9cbe; font-size: 12px; text-align: center; }
+  p a { color: inherit; }
+</style>
+</head>
+<body>
+  <video id="v" src="christmas-tree.mp4" poster="poster.jpg" autoplay muted loop playsinline
+    aria-label="A Christmas tree made of letters, with Santa flying past the moon"></video>
+  <nav>
+    <button id="sound">Play with music</button>
+    <a href="christmas-tree.mp4" download>Download video</a>
+  </nav>
+  <p>Based on The Christmas Code by Luca Radez, @luca_radez</p>
+<script>
+  const v = document.getElementById("v"), b = document.getElementById("sound");
+  function toggle() {
+    if (v.muted || v.paused) { v.muted = false; v.currentTime = 0; v.play(); }
+    else v.muted = true;
+  }
+  v.addEventListener("volumechange", () => b.textContent = v.muted ? "Play with music" : "Mute");
+  b.addEventListener("click", toggle);
+  v.addEventListener("click", toggle);
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: christmas-code
+    runtime: static
+    buildCommand: echo "Nothing to build"
+    staticPublishPath: ./public
